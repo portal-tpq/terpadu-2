@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Portal Guru TPQ As-Salam</title>
+ 
+  <!-- PWA & Theme Settings -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#047857">
+  
+  <!-- iOS PWA Settings -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TPQ">
+  
+  <!-- Ikon Aplikasi (Menggunakan file lokal yang sudah Anda buat) -->
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192x192.png">
+  <link rel="apple-touch-icon" href="icon-192x192.png">
+
+  <style>
+    /* Memastikan iframe menutupi seluruh layar tanpa margin */
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #047857; /* Warna emerald saat loading */
+    }
+    
+    iframe {
+      border: none;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Layar Loading Sederhana */
+    #loading {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-color: #047857;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-family: system-ui, sans-serif;
+      z-index: 10;
+      transition: opacity 0.5s ease;
+    }
+    .spinner {
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-top: 4px solid white;
+      border-radius: 50%;
+      width: 40px; height: 40px;
+      animation: spin 1s linear infinite;
+      margin-bottom: 15px;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <!-- Layar Loading -->
+  <div id="loading">
+    <div class="spinner"></div>
+    <div style="font-weight: bold; font-size: 14px;">Memuat Portal Guru...</div>
+  </div>
+
+  <!-- IFRAME: GANTI URL DI BAWAH INI DENGAN URL APPS SCRIPT ANDA -->
+  <iframe 
+    id="appFrame"
+    src="https://script.google.com/macros/s/AKfycbzyU3tsFqD5ly1XrAPhTDKLcOYp8lb5IlsQQBCDqmTSU9wLC00jp8aDnq2el53u5Vv5/exec" 
+    allow="camera; microphone; geolocation"
+    onload="document.getElementById('loading').style.opacity = '0'; setTimeout(() => document.getElementById('loading').style.display = 'none', 500);">
+  </iframe>
+
+<script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('Service Worker aktif:', reg.scope))
+          .catch(err => console.warn('Service Worker gagal:', err));
+      });
+    }
+  </script>
+</body>
+</html>
