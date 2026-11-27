@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tpq-assalam-v1';
+const CACHE_NAME = 'tpq-assalam-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
